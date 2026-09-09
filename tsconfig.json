@@ -6,15 +6,12 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "erasableSyntaxOnly": true,
-    "lib": ["esnext", "DOM"],
-    "module": "esnext",
-    "moduleResolution": "bundler",
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "outDir": "dist",
     "skipLibCheck": true,
-    "strict": true,
-    "target": "esnext"
+    "target": "esnext",
+    "verbatimModuleSyntax": true
   },
   "exclude": ["**/*.config.js", "./dist/**/*"],
   "include": ["**/*.js", "**/*.ts"]
