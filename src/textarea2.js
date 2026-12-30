@@ -69,8 +69,6 @@ const tag = (strings, ...values) => String.raw({ raw: strings }, ...values);
 const css = tag;
 
 export class Textarea2 extends HTMLElement {
-  // Static properties + configuration ----------------------
-
   static define(tag = "textarea-2") {
     customElements.define(tag, this);
   }
@@ -142,7 +140,7 @@ export class Textarea2 extends HTMLElement {
     `;
   }
 
-  // Internal state -----------------------------------------
+  // State --------------------------------------------------
 
   /** @type {HTMLTextAreaElement | null} */
   #textarea = null;
@@ -158,43 +156,30 @@ export class Textarea2 extends HTMLElement {
 
   // Lifecycle ----------------------------------------------
 
-  constructor() {
-    super();
-  }
-
   connectedCallback() {
-    // Wire up slotted textarea
     const textarea = this.querySelector("textarea");
     if (!textarea) throw new Error("Could not find a textarea to use");
     this.#observeValueChanges(textarea);
     this.#savedValue = textarea.value;
     this.#textarea = textarea;
 
-    // Wire up presentation layer
     const output = this.#createOrRecycleOutputElement();
     this.#output = output;
 
-    // Inject styles
     const node = document.createElement("style");
     node.innerHTML = Textarea2.#style;
     this.insertBefore(node, textarea);
 
-    // Global events
     this.addEventListener("click", () => this.#focus());
 
-    // Initial render pass
     this.#render(true);
 
-    // Connect plugins
     this.#plugins.forEach((plugin) => this.#connectPlugin(plugin));
   }
 
   disconnectedCallback() {
-    // Disconnect plugins
     this.#plugins.forEach((plugin) => this.#disconnectPlugin(plugin));
   }
-
-  attributeChangedCallback() {}
 
   // Presentation -------------------------------------------
 

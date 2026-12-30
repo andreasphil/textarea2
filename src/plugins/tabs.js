@@ -45,9 +45,8 @@ export class TabsPlugin {
       newLines.splice(fromLine, toLine - fromLine + 1, ...indented);
       value(joinLines(newLines));
 
-      if (fromLine === toLine) {
-        select({ to: "relative", delta: mode === "indent" ? 1 : -1 });
-      } else select({ to: "lines", start: fromLine, end: toLine });
+      if (fromLine === toLine) select({ to: "relative", delta: mode === "indent" ? 1 : -1 });
+      else select({ to: "lines", start: fromLine, end: toLine });
     });
   }
 }
